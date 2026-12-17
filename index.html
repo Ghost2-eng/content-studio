@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو المحتوى — Made By BLack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0A0C; --panel:#111116; --panel2:#15151b; --line:rgba(255,255,255,.08);
+    --gold:#C8A13A; --gold-soft:rgba(200,161,58,.14); --text:#F3F1EC; --muted:#9A9689;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text); font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    min-height:100vh; line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:26px 18px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .brand h1{font-size:1.35rem;margin:0;font-weight:900;letter-spacing:.2px}
+  .brand span{color:var(--gold);font-weight:700;font-size:.85rem}
+  .mark{font-size:.8rem;color:var(--muted)}
+  .mark b{color:var(--gold);font-weight:700}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .label{font-size:.82rem;color:var(--muted);margin:0 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .chip{
+    background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;
+    padding:8px 14px;font-family:inherit;font-size:.86rem;cursor:pointer;transition:.15s;
+  }
+  .chip:hover{border-color:rgba(200,161,58,.45)}
+  .chip[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:700}
+  textarea,input,select{
+    width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+    color:var(--text);font-family:inherit;font-size:.95rem;padding:12px 14px;outline:none;
+  }
+  textarea:focus,input:focus,select:focus{border-color:rgba(200,161,58,.6)}
+  textarea{min-height:120px;resize:vertical;line-height:1.8}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .row .field{flex:1 1 180px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  button.primary{
+    background:var(--gold);color:#141208;border:0;border-radius:12px;padding:12px 26px;
+    font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer;
+  }
+  button.primary:disabled{opacity:.55;cursor:default}
+  button.ghost{
+    background:transparent;color:var(--text);border:1px solid var(--line);border-radius:12px;
+    padding:10px 18px;font-family:inherit;font-size:.9rem;cursor:pointer;
+  }
+  button.ghost:hover{border-color:rgba(200,161,58,.5)}
+  .out{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .out-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .out-head h2{margin:0;font-size:1.05rem}
+  .out-head .meta{color:var(--muted);font-size:.8rem;margin-inline-start:auto}
+  .out-body{
+    white-space:pre-wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+    padding:16px;font-size:1rem;min-height:120px;
+  }
+  .out-body.loading{color:var(--muted);font-style:italic}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .err{color:#ff8f8f;font-size:.88rem;margin-top:10px}
+  footer{margin-top:34px;text-align:center;color:var(--muted);font-size:.78rem}
+  footer b{color:var(--gold)}
+  @media (max-width:560px){
+    .brand h1{font-size:1.15rem}
+    .chip{font-size:.8rem;padding:7px 12px}
+    .actions button{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><h1>استوديو المحتوى</h1><span>Made By BLack</span></div>
+    <div class="mark">محتوى بشري، من غير مفتاح</div>
+  </header>
+
+  <section class="card">
+    <p class="label">نوع المحتوى</p>
+    <div class="chips" id="types" role="group" aria-label="نوع المحتوى"></div>
+
+    <p class="label">الموضوع أو الفكرة</p>
+    <textarea id="topic" dir="auto" placeholder="اكتب الفكرة ببساطة: عن إيه؟ ولمين؟ وأي تفاصيل مهمة (اسم المنتج، العرض، الجمهور…)."></textarea>
+
+    <div class="row">
+      <div class="field">
+        <p class="label">اللغة</p>
+        <select id="lang">
+          <option value="ar" selected>عربي</option>
+          <option value="en">إنجليزي</option>
+        </select>
+      </div>
+      <div class="field">
+        <p class="label">النبرة</p>
+        <select id="tone">
+          <option value="auto" selected>تلقائي (حسب النوع)</option>
+          <option value="warm">دافئ وودود</option>
+          <option value="bold">جسور وواثق</option>
+          <option value="calm">هادي ومحترف</option>
+          <option value="funny">خفيف ومرح</option>
+          <option value="serious">جاد ورسمي</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="btnGen" type="button">ولّد</button>
+    </div>
+    <div class="err" id="err" hidden></div>
+  </section>
+
+  <section class="out" id="out" hidden>
+    <div class="out-head">
+      <h2 id="outTitle">النتيجة</h2>
+      <span class="meta" id="outMeta"></span>
+    </div>
+    <div class="out-body" id="outBody"></div>
+    <div class="bar">
+      <button class="ghost" id="btnCopy" type="button">انسخ</button>
+      <button class="ghost" id="btnAgain" type="button">ولّد تاني</button>
+    </div>
+  </section>
+
+  <footer>استوديو المحتوى — <b>Made By BLack</b></footer>
+</div>
+
+<script>
+const WORKER = "https://translation-studio-proxy.bookingzone11.workers.dev";
+const MODEL = "llama-3.3-70b-versatile";
+
+const TYPES = [
+  { id: "title", label: "عنوان فيديو", brief: "اقترح 5 عناوين فيديو قصيرة وجذابة، كل عنوان في سطر، بدون ترقيم وبدون شرح." },
+  { id: "hook", label: "هوك أول 3 ثواني", brief: "اكتب 3 هوكات مختلفة لأول 3 ثواني، كل واحدة جملة واحدة قصيرة وقوية، في سطور منفصلة بدون شرح." },
+  { id: "short", label: "سكريبت شورت 60 ثانية", brief: "اكتب سكريبت شورت مدته 60 ثانية تقريبًا: مشهد افتتاحي، الفكرة، مثال سريع، ونهاية بدعوة واضحة. اكتبه كسطور متتابعة بصيغة (00:00) الوصف، بدون تعليقات إخراجية زايدة." },
+  { id: "desc", label: "وصف فيديو", brief: "اكتب وصف فيديو من فقرة قصيرة (3 إلى 5 سطور) + 5 هاشتاجات مناسبة في آخر سطر." },
+  { id: "comment", label: "سؤال كومنت مثبت", brief: "اكتب 3 صيغ لسؤال كومنت مثبت، كل واحدة سطر واحد، تفتح نقاش حقيقي وسهل الإجابة." },
+  { id: "threads", label: "بوست ثريدز", brief: "اكتب بوست ثريدز واحد: 3 إلى 5 جمل قصيرة متتابعة، بدون هاشتاجات، بنهاية تفتح تفاعل." },
+  { id: "insta", label: "كابشن انستجرام", brief: "اكتب كابشن انستجرام قصير (سطرين إلى ثلاثة) + 5 هاشتاجات في سطر منفصل." },
+  { id: "cv", label: "رسالة عرض CV", brief: "اكتب رسالة تقديم قصيرة (4 إلى 6 سطور) لوظيفة، مرتبطة بخبرة الشخص كما وردت، بدون مبالغة أو ادعاءات غير مذكورة." },
+  { id: "objection", label: "رد على اعتراض سعر", brief: "اكتب رد محترم ومقنع على اعتراض السعر: اعترف بالقيمة، فكك المقارنة، واقترح خطوة تالية واضحة. من 4 إلى 6 سطور." },
+  { id: "prompt", label: "برومبت صورة/ثامبنيل", brief: "اكتب برومبت واحد بالتفصيل للصورة أو الثامبنيل: الموضوع، التكوين، الإضاءة، الألوان، الأسلوب، ونسبة الأبعاد. سطر واحد طويل أو نقاط قصيرة." }
+];
+
+const TONE_TEXT = {
+  auto: "",
+  warm: "نبرة دافئة وودودة، قريبة من القارئ.",
+  bold: "نبرة جسورة وواثقة، بلا مبالغة فارغة.",
+  calm: "نبرة هادية ومحترفة.",
+  funny: "نبرة خفيفة ومرحة، بلا سخرية.",
+  serious: "نبرة جادة ورسمية."
+};
+
+const state = { type: "title", busy: false, last: "" };
+
+const $ = (s) => document.querySelector(s);
+
+function renderTypes() {
+  const host = $("#types");
+  host.replaceChildren();
+  for (const t of TYPES) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = t.label;
+    b.setAttribute("aria-pressed", String(t.id === state.type));
+    b.addEventListener("click", () => {
+      state.type = t.id;
+      for (const el of host.children) el.setAttribute("aria-pressed", String(el.textContent === t.label));
+    });
+    host.appendChild(b);
+  }
+}
+
+function typeById(id) {
+  return TYPES.find((t) => t.id === id) || TYPES[0];
+}
+
+function langName(code) {
+  return code === "en" ? "الإنجليزية" : "العربية";
+}
+
+function buildMessages(topic, typeId, lang, tone, variant) {
+  const t = typeById(typeId);
+  const toneLine = TONE_TEXT[tone] || "";
+  const system =
+    "أنت كاتب محتوى بشري محترف يكتب كما يكتب إنسان متمكن، لا كما تكتب النماذج. " +
+    "قواعد صارمة: نوّع طول الجمل (جمل قصيرة وجمل أطول)، اكسر التماثل والتكرار، واستخدم تعبيرات طبيعية دارجة في اللغة المطلوبة. " +
+    "ممنوع الحشو وممنوع أدوات الربط الزائدة مثل «علاوة على ذلك» و«بشكل عام» و«من المهم أن» و«تجدر الإشارة إلى» و«في سياق». " +
+    "ممنوع التكرار وممنوع الجمل الاستهلالية الفارغة، وممنوع الشرح أو المقدمات أو الاعتذارات. " +
+    "اكتب المطلوب فقط، جاهزًا للنشر، بإملاء سليم تمامًا. " +
+    (lang === "en" ? "اكتب بالإنجليزية الطبيعية، لا بترجمة حرفية." : "اكتب بعربية طبيعية معاصرة، لا بترجمة حرفية من الإنجليزية.");
+  const user =
+    `نوع المحتوى: ${t.label}\n` +
+    `المطلوب: ${t.brief}\n` +
+    `الموضوع/الفكرة: ${topic}\n` +
+    (toneLine ? `النبرة: ${toneLine}\n` : "") +
+    `لغة الكتابة: ${langName(lang)}\n` +
+    (variant ? "دي نسخة جديدة مطلوبة؛ خليها مختلفة تمامًا عن أي نسخة سابقة في الزاوية والصياغة.\n" : "") +
+    "اكتب الناتج النهائي فقط.";
+  return [
+    { role: "system", content: system },
+    { role: "user", content: user }
+  ];
+}
+
+function showError(msg) {
+  const el = $("#err");
+  el.textContent = msg || "";
+  el.hidden = !msg;
+}
+
+function setBusy(on) {
+  state.busy = on;
+  $("#btnGen").disabled = on;
+  $("#btnAgain").disabled = on;
+}
+
+async function generate(variant) {
+  const topic = $("#topic").value.trim();
+  if (!topic) {
+    showError("اكتب الموضوع أو الفكرة الأول.");
+    $("#topic").focus();
+    return;
+  }
+  showError("");
+  setBusy(true);
+  const out = $("#out");
+  const body = $("#outBody");
+  out.hidden = false;
+  body.classList.add("loading");
+  body.textContent = "بيتم التوليد…";
+  $("#outTitle").textContent = typeById(state.type).label;
+  $("#outMeta").textContent = "";
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+  try {
+    const res = await fetch(WORKER + "/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: MODEL,
+        messages: buildMessages(topic, state.type, $("#lang").value, $("#tone").value, variant),
+        temperature: variant ? 0.95 : 0.8,
+        max_tokens: 900
+      })
+    });
+    const raw = await res.text();
+    let data = null;
+    try { data = raw ? JSON.parse(raw) : null; } catch (_) { data = null; }
+    if (!res.ok) {
+      const m = (data && data.error && data.error.message) || ("HTTP " + res.status);
+      throw new Error(m);
+    }
+    const text = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    const clean = String(text || "").trim();
+    if (!clean) throw new Error("الرد وصل فاضي. جرّب «ولّد تاني».");
+    state.last = clean;
+    body.classList.remove("loading");
+    body.textContent = clean;
+    $("#outMeta").textContent = `${$("#lang").value === "en" ? "إنجليزي" : "عربي"} · ${clean.split(/\s+/).filter(Boolean).length} كلمة`;
+  } catch (e) {
+    body.classList.remove("loading");
+    body.textContent = "مش قادر أولّد دلوقتي. جرّب تاني بعد لحظة.";
+    showError(String(e && e.message ? e.message : e));
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function copyResult() {
+  const text = state.last || $("#outBody").textContent || "";
+  if (!text) return;
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (_) { ok = false; }
+  if (!ok) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.insetInlineStart = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+    ta.remove();
+  }
+  const btn = $("#btnCopy");
+  if (ok) {
+    btn.textContent = "اتنسخ ✓";
+    setTimeout(() => { btn.textContent = "انسخ"; }, 1600);
+  } else {
+    showError("المتصفح رفض النسخ. حدّد النص وانسخه يدوي.");
+  }
+}
+
+$("#btnGen").addEventListener("click", () => generate(false));
+$("#btnAgain").addEventListener("click", () => generate(true));
+$("#btnCopy").addEventListener("click", copyResult);
+renderTypes();
+</script>
+</body>
+</html>
